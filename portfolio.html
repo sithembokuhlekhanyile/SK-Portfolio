@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio — Sithembokuhle Khanyile</title>
+  <meta name="description" content="One-page portfolio showcasing three flagship projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0d12;
+      --surface: #121521;
+      --muted-surface:#0e111a;
+      --text:#e7ecf4;
+      --text-dim:#a7b1c2;
+      --brand:#7c5cff;
+      --brand-2:#00d4ff;
+      --ok:#22c55e;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --card: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f6f7fb; --surface:#ffffff; --muted-surface:#eef1f7; --text:#121521; --text-dim:#505a6f; --card: linear-gradient(180deg, rgba(0,0,0,0.04), rgba(0,0,0,0.02)); --shadow: 0 10px 30px rgba(2,6,23,.08);
+      }
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; background:radial-gradient(1200px 600px at 80% -10%, rgba(124,92,255,.12), transparent 50%), radial-gradient(900px 400px at -10% 10%, rgba(0,212,255,.12), transparent 50%), var(--bg); color:var(--text)}
+
+    /* Layout */
+    .container{width:min(1100px, 92%); margin-inline:auto}
+    header{position:sticky; top:0; backdrop-filter:saturate(120%) blur(8px); background:color-mix(in oklab, var(--bg) 84%, transparent); border-bottom:1px solid color-mix(in oklab, var(--text) 10%, transparent); z-index:40}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+    .brand-logo{width:36px; height:36px; display:grid; place-items:center; border-radius:10px; background:conic-gradient(from 210deg, var(--brand), var(--brand-2)); color:#fff; box-shadow:var(--shadow)}
+    .nav ul{display:flex; gap:16px; list-style:none; margin:0; padding:0}
+    .nav a{color:var(--text-dim); text-decoration:none; padding:10px 12px; border-radius:12px; transition:200ms}
+    .nav a:hover{background:var(--muted-surface); color:var(--text)}
+    .btn{display:inline-flex; align-items:center; gap:10px; border:1px solid color-mix(in oklab, var(--text) 12%, transparent); padding:12px 16px; border-radius:14px; text-decoration:none; color:var(--text); font-weight:600; transition:200ms; background:var(--surface)}
+    .btn:hover{transform:translateY(-1px); box-shadow:var(--shadow)}
+    .btn.primary{background:linear-gradient(135deg, var(--brand), var(--brand-2)); border:none}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns: 1.2fr 1fr; gap:32px; align-items:center; padding:56px 0 24px}
+    .hero h1{font-size:clamp(32px, 6vw, 56px); line-height:1.05; margin:0 0 14px}
+    .hero p{font-size:clamp(16px, 2vw, 20px); color:var(--text-dim); margin:0 0 22px}
+    .hero .cta{display:flex; gap:12px; flex-wrap:wrap}
+    .hero-visual{position:relative; min-height:260px; border-radius:var(--radius); background:var(--card); overflow:hidden; box-shadow:var(--shadow)}
+    .glow{position:absolute; inset:auto auto -40% -40%; width:80%; height:80%; background:radial-gradient(closest-side, rgba(124,92,255,.35), transparent 70%)}
+    .grid{position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size:24px 24px}
+
+    /* Section */
+    section{padding:56px 0}
+    .section-head{display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:20px}
+    h2{font-size:clamp(22px, 3vw, 32px); margin:0}
+    .kicker{color:var(--brand-2); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:12px}
+    .sub{color:var(--text-dim)}
+
+    /* Work */
+    .cards{display:grid; grid-template-columns: repeat(12, 1fr); gap:18px}
+    .card{grid-column: span 12; background:var(--card); border:1px solid color-mix(in oklab, var(--text) 10%, transparent); border-radius:20px; overflow:hidden; display:grid; grid-template-columns: 1fr 1.2fr; min-height:240px}
+    .card:nth-child(2){grid-template-columns: 1.2fr 1fr}
+    .thumb{position:relative; overflow:hidden}
+    .thumb img{display:block; width:100%; height:100%; object-fit:cover; filter:saturate(1.1) contrast(1.05)}
+    .badge{position:absolute; top:12px; left:12px; background:rgba(0,0,0,.35); color:#fff; padding:6px 10px; border-radius:999px; font-size:12px; backdrop-filter:blur(6px)}
+    .content{padding:18px 18px 20px}
+    .title{font-weight:700; font-size:20px; margin:6px 0}
+    .desc{color:var(--text-dim); margin:6px 0 14px}
+    .stack{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
+    .chip{font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid color-mix(in oklab, var(--text) 12%, transparent); background:var(--surface)}
+    .actions{display:flex; flex-wrap:wrap; gap:10px}
+
+    /* About */
+    .about{display:grid; grid-template-columns: 1.1fr 1fr; gap:22px; align-items:start}
+    .skills{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px}
+    .pill{padding:10px 12px; border-radius:12px; background:var(--muted-surface); border:1px solid color-mix(in oklab, var(--text) 10%, transparent)}
+
+    /* Contact */
+    .contact{display:grid; grid-template-columns: 1fr 1fr; gap:22px}
+    form{display:grid; gap:12px}
+    input, textarea{width:100%; padding:12px 14px; border-radius:12px; border:1px solid color-mix(in oklab, var(--text) 12%, transparent); background:var(--surface); color:var(--text)}
+
+    footer{padding:30px 0; color:var(--text-dim)}
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero{grid-template-columns:1fr}
+      .card{grid-template-columns:1fr}
+      .about{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      .nav ul{display:none}
+      .menu-btn{display:inline-flex}
+    }
+    @media (min-width: 921px){
+      .menu-btn{display:none}
+    }
+
+    /* Utility */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav" role="navigation" aria-label="Main">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" fill="white" opacity=".9"/>
+          <path d="M12 6L18 9.5V14.5L12 18L6 14.5V9.5L12 6Z" fill="#000" opacity=".25"/>
+        </svg>
+      </div>
+      <span>Sithembokuhle Khanyile</span>
+    </div>
+    <nav>
+      <button class="btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuList">Menu</button>
+      <ul id="menuList">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="btn" href="#work">View Portfolio</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero container" id="home">
+    <div>
+      <p class="kicker">Product-minded Web Designer</p>
+      <h1>Clean, performant, employer-ready portfolios.</h1>
+      <p>I design and ship user-centered sites that load fast, tell a crisp story, and convert. Here are three projects that prove it.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See my 3 best projects</a>
+        <a class="btn" href="#contact">Hire me</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="grid"></div>
+      <div class="glow"></div>
+    </div>
+  </section>
+
+  <section id="work" class="container">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Featured Work</div>
+        <h2>Three case studies that carry weight</h2>
+      </div>
+      <p class="sub">Each project includes a live demo and a one-page case study. Replace images, links, and copy to personalize.</p>
+    </div>
+
+    <div class="cards">
+      <!-- Project 1 -->
+      <article class="card" aria-labelledby="p1-title">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop" alt="Dashboard UI on a laptop"/>
+          <span class="badge">2025 • UX/UI + Frontend</span>
+        </div>
+        <div class="content">
+          <h3 class="title" id="p1-title">Conversion-focused SaaS Landing</h3>
+          <p class="desc">Redesigned a B2B landing page. Result: +38% trial sign-ups and Core Web Vitals all green.</p>
+          <div class="stack">
+            <span class="chip">Figma</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span><span class="chip">A/B Testing</span>
+          </div>
+          <div class="actions">
+            <a class="btn" href="#" data-open="p1-dialog">View details</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">Live demo</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">Case study</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="card" aria-labelledby="p2-title">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1526498460520-4c246339dccb?q=80&w=1600&auto=format&fit=crop" alt="E‑commerce product grid"/>
+          <span class="badge">2024 • Design System</span>
+        </div>
+        <div class="content">
+          <h3 class="title" id="p2-title">E‑commerce UI Kit & Store</h3>
+          <p class="desc">Built a modular design system and storefront template adopted by 5+ shops.</p>
+          <div class="stack">
+            <span class="chip">Design Tokens</span><span class="chip">Accessibility</span><span class="chip">Responsive</span><span class="chip">Performance</span>
+          </div>
+          <div class="actions">
+            <a class="btn" href="#" data-open="p2-dialog">View details</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">Live demo</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">Case study</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="card" aria-labelledby="p3-title">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=1600&auto=format&fit=crop" alt="Mobile app wireframes"/>
+          <span class="badge">2023 • End‑to‑End</span>
+        </div>
+        <div class="content">
+          <h3 class="title" id="p3-title">Mobile-first Nonprofit Site</h3>
+          <p class="desc">Replatformed a content-heavy site to a fast, accessible, mobile-first build.</p>
+          <div class="stack">
+            <span class="chip">IA</span><span class="chip">Content Strategy</span><span class="chip">SEO</span><span class="chip">PWAs</span>
+          </div>
+          <div class="actions">
+            <a class="btn" href="#" data-open="p3-dialog">View details</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">Live demo</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">Case study</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Dialogs -->
+    <dialog id="p1-dialog" aria-labelledby="p1-label">
+      <h3 id="p1-label">Conversion-focused SaaS Landing</h3>
+      <p>Objective: Improve onboarding conversions. Actions: rewrote value prop, simplified IA, introduced social proof and frictionless CTA. Outcomes: +38% trials, +17% Activation, LCP 1.6s.</p>
+      <form method="dialog"><button class="btn">Close</button></form>
+    </dialog>
+    <dialog id="p2-dialog" aria-labelledby="p2-label">
+      <h3 id="p2-label">E‑commerce UI Kit & Store</h3>
+      <p>Objective: Reduce design/dev cycle time. Actions: tokenized colors/type/spacing, built reusable components. Outcomes: 30% faster build time, consistent UX, accessibility score 98.</p>
+      <form method="dialog"><button class="btn">Close</button></form>
+    </dialog>
+    <dialog id="p3-dialog" aria-labelledby="p3-label">
+      <h3 id="p3-label">Mobile-first Nonprofit Site</h3>
+      <p>Objective: Reach youth on mobile. Actions: mobile IA, performance budget, offline-ready PWA. Outcomes: +2.1× organic traffic, bounce rate −26%.</p>
+      <form method="dialog"><button class="btn">Close</button></form>
+    </dialog>
+
+  </section>
+
+  <section id="about" class="container">
+    <div class="section-head">
+      <div>
+        <div class="kicker">About</div>
+        <h2>Designer who ships</h2>
+      </div>
+      <p class="sub">Ten years building with a product mindset: discovery → design → delivery → iteration.</p>
+    </div>
+    <div class="about">
+      <div>
+        <p>I craft lean, high‑signal portfolios and marketing sites for job‑seeking designers and founders. My edge: crisp narrative, ruthless performance, and accessible UX.</p>
+        <p>Toolbox spans Figma, HTML/CSS/JS, design systems, and analytics. I obsess over Core Web Vitals and content that converts.</p>
+      </div>
+      <div class="skills">
+        <div class="pill">Portfolio Strategy</div>
+        <div class="pill">Design Systems</div>
+        <div class="pill">UX Writing</div>
+        <div class="pill">Accessibility (WCAG)</div>
+        <div class="pill">Responsive Layouts</div>
+        <div class="pill">SEO & Analytics</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="container">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Contact</div>
+        <h2>Let’s build something decisive</h2>
+      </div>
+      <p class="sub">Use the form or email me: <a href="mailto:siphesihlekhanyile310@gmail.com">siphesihlekhanyile310@gmail.com</a></p>
+    </div>
+    <div class="contact">
+      <form aria-label="Contact form" onsubmit="event.preventDefault(); alert('Thanks! I\'ll reply within 24 hours.'); this.reset();">
+        <label class="sr-only" for="name">Name</label>
+        <input id="name" name="name" placeholder="Your name" required>
+        <label class="sr-only" for="email">Email</label>
+        <input id="email" type="email" name="email" placeholder="Email" required>
+        <label class="sr-only" for="msg">Message</label>
+        <textarea id="msg" name="message" placeholder="What would you like to build?" rows="4" required></textarea>
+        <button class="btn primary" type="submit">Send message</button>
+      </form>
+      <div>
+        <p><strong>Availability:</strong> Open to full‑time roles and select freelance.
+        <br/><strong>Location:</strong> Durban, South Africa • Remote‑first
+        <br/><strong>Turnaround:</strong> Portfolios in ~1 week with content in hand.</p>
+        <div class="stack" style="margin-top:10px">
+          <a class="btn" href="#" aria-label="LinkedIn">LinkedIn</a>
+          <a class="btn" href="#" aria-label="GitHub">GitHub</a>
+          <a class="btn" href="#" aria-label="Resume">Download CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">© <span id="year"></span> Sithembokuhle Khanyile — Built with semantic HTML, modern CSS & minimal JS.</div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const menuList = document.getElementById('menuList');
+  if (menuBtn){
+    menuBtn.addEventListener('click', () => {
+      const open = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!open));
+      menuList.style.display = open ? 'none' : 'flex';
+      menuList.style.flexDirection = 'column';
+    });
+  }
+
+  // Dialog open buttons
+  document.querySelectorAll('[data-open]')?.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = btn.getAttribute('data-open');
+      const dlg = document.getElementById(id);
+      if (dlg?.showModal) dlg.showModal();
+      else alert('Details: please open the case study link.');
+    });
+  });
+
+  // Close dialogs on Escape for broader support
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape') document.querySelectorAll('dialog[open]')?.forEach(d => d.close());
+  });
+
+  // Current year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
